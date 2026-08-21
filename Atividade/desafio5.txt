@@ -1,0 +1,96 @@
+﻿namespace Lista
+
+{
+
+    internal class Program    {
+
+        static void Main(string[] args)
+
+        {
+
+            List<string> Perguntas = [
+
+                "Telefonou para a vítima?",
+                "Esteve no local do crime?",
+                "Mora perto da vítima?",
+                "Devia para a vítima?",
+                "Já trabalhou com a vítima?"            ];
+
+
+            List<bool> Respostas = [];
+
+
+            Console.WriteLine("------INTERROGATÓRIO------");
+
+            Console.WriteLine("Responda as perguntas com 'S' (Sim) ou 'N' (Não):\n");
+
+
+            foreach (var p in Perguntas)
+
+            {
+
+                while (true)
+
+                {
+
+                    Console.Write($"{p} [S/N]");
+
+                    string entrada = Console.ReadLine().Trim().ToLower();
+
+
+                    if (entrada is "sim" or "s")
+
+                    {
+
+                        Respostas.Add(true);
+
+                        break;
+
+                    }
+
+
+                    if (entrada is "n" or "não" or "nao")
+
+                    {
+
+                        Respostas.Add(false);
+
+                        break;
+
+                    }
+
+
+                    Console.WriteLine("Resposta inválida. Por favor, responda com 'S' (Sim) ou 'N' (Não).");
+
+                }
+
+            }
+
+
+            int Afirmativas = Respostas.Count(x => x);
+
+
+            string Classificacao = Afirmativas switch            {
+
+                2 => "Suspeito",
+
+                3 or 4 => "Cúmplice",
+
+                5 => "Assassino",
+
+                _ => "Inocente"            };
+
+
+            Console.WriteLine("/n---VEREDITO FINAL---");
+
+            Console.WriteLine($"Total de respostas 'Sim': {Afirmativas}");
+
+            Console.WriteLine($"Classificação: {Classificacao}");
+
+            
+
+        }
+
+    }
+
+}
