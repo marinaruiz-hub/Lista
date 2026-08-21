@@ -1,0 +1,40 @@
+﻿namespace Lista
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            List<int> numeros = new List<int>(); //  10, 20, 30, 10
+            List<int> numerosRepetidos = new List<int>();
+            List<int> numerosNaoRepetidos = new List<int>();
+
+            while (true)
+            {
+                Console.WriteLine("Digite um número inteiro (envie 0 para parar):");
+                int numero = int.Parse(Console.ReadLine());
+
+                if (numero == 0) break;
+
+                numeros.Add(numero);
+
+            }
+            foreach (int n in numeros)
+            {
+                if (!numerosNaoRepetidos.Contains(n) && !numerosRepetidos.Contains(n))
+                {
+                    numerosNaoRepetidos.Add(n);
+                }
+                else
+                {
+                    numerosNaoRepetidos.Remove(n);
+                    numerosRepetidos.Remove(n);
+                    numerosRepetidos.Add(n);
+                }
+            }
+
+            Console.WriteLine("Números digitados: " + string.Join(", ", numeros));
+            Console.WriteLine("Números repetidos: " + string.Join(", ", numerosRepetidos));
+            Console.WriteLine("Números não repetidos: " + string.Join(", ", numerosNaoRepetidos));
+        }
+    }
+}
